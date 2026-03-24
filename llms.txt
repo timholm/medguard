@@ -1,0 +1,21 @@
+# medguard
+
+> Verification engine that prevents AI-generated ICD-10 medical coding hallucinations.
+
+## Docs
+
+- [README](README.md): Overview, install, usage, API reference
+- [SPEC](SPEC.md): Original requirements, research papers, reference repos
+
+## Source Files
+
+- [pkg/types/codes.go](pkg/types/codes.go): Core types — VerificationStatus, VerificationLayer, ICDCode, FindingDetail, CodeVerificationResult, VerificationReport
+- [pkg/types/clinical.go](pkg/types/clinical.go): Request/response types — ClinicalNote, VerificationRequest, VerificationOptions
+- [internal/nlp/tokenizer.go](internal/nlp/tokenizer.go): Clinical text utilities — tokenization, bigrams, stop-word removal, TF-IDF, cosine similarity
+- [internal/nlp/negation_detector.go](internal/nlp/negation_detector.go): NegEx-style negation detection with configurable token-window sliding
+- [internal/verify/format.go](internal/verify/format.go): ICD-10-CM format validation via regex
+- [internal/verify/evidence.go](internal/verify/evidence.go): TF-IDF cosine similarity evidence grounding against clinical note text
+- [internal/verify/negation.go](internal/verify/negation.go): Negation layer — wraps NegationDetector for the verification pipeline
+- [internal/verify/temporal.go](internal/verify/temporal.go): Temporal consistency checks — flags acute codes with only historical note references
+- [internal/verify/exclusion.go](internal/verify/exclusion.go): ICD-10 Excludes1 rule enforcement for co-occurring code pairs
+- [internal/verify/verify.go](internal/verify/verify.go): Verifier orchestrator — runs layers in order, short-circuits on format failure, computes OverallScore
